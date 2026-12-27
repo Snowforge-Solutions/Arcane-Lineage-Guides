@@ -1,6 +1,7 @@
+
 /* =========================================================
    ARCANE LINEAGE COMPENDIUM
-   CHRISTMAS / WINTER COLOR SYSTEM
+   ENCHANTED CHRISTMAS / WINTER COLOR SYSTEM
    ========================================================= */
 
 
@@ -10,44 +11,44 @@
 
 :root {
 
-    /* Stone and Darkness */
-    --color-background: #171719;
-    --color-background-secondary: #1D1C20;
-    --color-background-tertiary: #292B32;
+    /* Enchanted Winter Backgrounds */
+    --color-background: #101B19;
+    --color-background-secondary: #172329;
+    --color-background-tertiary: #202B30;
 
     /* Panels and Surfaces */
-    --color-surface: #29272D;
-    --color-surface-light: #36343A;
-    --color-surface-dark: #201F23;
+    --color-surface: #24252A;
+    --color-surface-light: #30343A;
+    --color-surface-dark: #191F22;
 
     /* Christmas Colors */
-    --color-primary: #9E293B;
-    --color-secondary: #28513D;
-    --color-accent: #C9A65B;
+    --color-primary: #B84A53;
+    --color-secondary: #315D46;
+    --color-accent: #D9C18B;
 
     /* Winter Colors */
-    --color-ice: #A9DCEB;
-    --color-snow: #F4F1FA;
+    --color-ice: #B8DDE8;
+    --color-snow: #F4F1E8;
     --color-frost: #D4E8ED;
 
     /* Decorative Colors */
-    --color-gold: #C9A65B;
+    --color-gold: #D9C18B;
     --color-candlelight: #E8C982;
-    --color-evergreen: #28513D;
-    --color-crimson: #9E293B;
-    --color-silver: #AEB8C2;
-    --color-violet: #9582B5;
+    --color-evergreen: #315D46;
+    --color-crimson: #B84A53;
+    --color-silver: #B7C4CC;
+    --color-violet: #A493C7;
 
     /* Text */
-    --color-text: #F4F1FA;
-    --color-text-secondary: #D0CBD3;
-    --color-text-muted: #A29CAA;
-    --color-text-dark: #171719;
+    --color-text: #F4F1E8;
+    --color-text-secondary: #D5D7D2;
+    --color-text-muted: #A8B2B0;
+    --color-text-dark: #101B19;
 
     /* Borders */
-    --color-border: #514B50;
-    --color-border-light: #71645C;
-    --color-border-dark: #302D35;
+    --color-border: #46534F;
+    --color-border-light: #75684E;
+    --color-border-dark: #293431;
 }
 
 
@@ -64,14 +65,30 @@
     --background-panel-light: var(--color-surface-light);
     --background-panel-dark: var(--color-surface-dark);
 
-    --background-header: #141316;
-    --background-footer: #121114;
+    --background-header: #0D1715;
+    --background-footer: #0B1413;
 
-    --background-overlay: rgba(12, 11, 15, 0.80);
-    --background-overlay-light: rgba(20, 19, 24, 0.60);
+    --background-overlay: rgba(8, 16, 15, 0.84);
+    --background-overlay-light: rgba(16, 27, 25, 0.65);
 
-    --background-christmas: rgba(40, 81, 61, 0.16);
-    --background-winter: rgba(169, 220, 235, 0.08);
+    /* Christmas Atmosphere */
+    --background-christmas: rgba(49, 93, 70, 0.20);
+    --background-winter: rgba(184, 221, 232, 0.09);
+    --background-crimson: rgba(184, 74, 83, 0.10);
+    --background-candlelight: rgba(232, 201, 130, 0.08);
+
+    /* Magical Background Gradients */
+    --gradient-winter:
+        linear-gradient(135deg, #101B19 0%, #172329 55%, #101B19 100%);
+
+    --gradient-christmas:
+        linear-gradient(135deg, #101B19 0%, #1D3028 50%, #172329 100%);
+
+    --gradient-candlelight:
+        radial-gradient(ellipse at center, rgba(232, 201, 130, 0.12), transparent 70%);
+
+    --gradient-frost:
+        radial-gradient(ellipse at center, rgba(184, 221, 232, 0.10), transparent 70%);
 }
 
 
@@ -85,16 +102,23 @@
     --text-secondary: var(--color-text-secondary);
     --text-muted: var(--color-text-muted);
 
-    --text-heading: #F4F1FA;
-    --text-body: #D0CBD3;
-    --text-subtle: #A29CAA;
+    /* Main Typography */
+    --text-heading: #D9C18B;
+    --text-body: #F4F1E8;
+    --text-subtle: #A8B2B0;
 
-    --text-link: var(--color-ice);
-    --text-link-hover: var(--color-candlelight);
+    /* Holiday Typography */
+    --text-link: #B8DDE8;
+    --text-link-hover: #E8C982;
 
-    --text-highlight: var(--color-gold);
-    --text-christmas: var(--color-crimson);
-    --text-winter: var(--color-frost);
+    --text-highlight: #D9C18B;
+    --text-christmas: #D46A72;
+    --text-winter: #D4E8ED;
+
+    /* Additional Heading Accents */
+    --text-evergreen: #83A98B;
+    --text-candlelight: #E8C982;
+    --text-frost: #B8DDE8;
 }
 
 
@@ -105,36 +129,36 @@
 :root {
 
     /* Crimson */
-    --accent-crimson: #9E293B;
-    --accent-crimson-light: #C44958;
-    --accent-crimson-dark: #681C2A;
+    --accent-crimson: #B84A53;
+    --accent-crimson-light: #D46A72;
+    --accent-crimson-dark: #762D38;
 
     /* Evergreen */
-    --accent-evergreen: #28513D;
-    --accent-evergreen-light: #3C7254;
+    --accent-evergreen: #315D46;
+    --accent-evergreen-light: #83A98B;
     --accent-evergreen-dark: #193528;
 
     /* Antique Gold */
-    --accent-gold: #C9A65B;
-    --accent-gold-light: #E2C780;
-    --accent-gold-dark: #8E713C;
+    --accent-gold: #D9C18B;
+    --accent-gold-light: #F0DDAA;
+    --accent-gold-dark: #927747;
 
     /* Candlelight */
     --accent-candlelight: #E8C982;
     --accent-candlelight-soft: #C8A96A;
 
     /* Winter Ice */
-    --accent-ice: #A9DCEB;
-    --accent-ice-light: #D4EFF5;
+    --accent-ice: #B8DDE8;
+    --accent-ice-light: #E0F2F5;
     --accent-ice-dark: #659CB5;
 
     /* Snow */
-    --accent-snow: #F4F1FA;
+    --accent-snow: #F4F1E8;
     --accent-frost: #D4E8ED;
 
     /* Magical Violet */
-    --accent-violet: #9582B5;
-    --accent-violet-light: #B6A4D2;
+    --accent-violet: #A493C7;
+    --accent-violet-light: #C3B5DF;
     --accent-violet-dark: #675780;
 }
 
@@ -145,18 +169,19 @@
 
 :root {
 
-    --border-default: #514B50;
-    --border-light: #71645C;
-    --border-dark: #302D35;
+    --border-default: #46534F;
+    --border-light: #75684E;
+    --border-dark: #293431;
 
     --border-accent: var(--color-gold);
     --border-highlight: var(--color-ice);
 
-    --border-subtle: rgba(201, 166, 91, 0.20);
-    --border-strong: rgba(201, 166, 91, 0.55);
+    --border-subtle: rgba(217, 193, 139, 0.20);
+    --border-strong: rgba(217, 193, 139, 0.55);
 
-    --border-christmas: rgba(158, 41, 59, 0.50);
-    --border-evergreen: rgba(40, 81, 61, 0.65);
+    --border-christmas: rgba(184, 74, 83, 0.50);
+    --border-evergreen: rgba(49, 93, 70, 0.70);
+    --border-frost: rgba(184, 221, 232, 0.25);
 }
 
 
@@ -167,12 +192,12 @@
 :root {
 
     --button-primary-background: var(--color-crimson);
-    --button-primary-hover: #BE3C4F;
+    --button-primary-hover: #D46A72;
     --button-primary-text: #FFFFFF;
 
     --button-secondary-background: var(--color-evergreen);
-    --button-secondary-hover: #3C7254;
-    --button-secondary-text: #F4F1FA;
+    --button-secondary-hover: #47785B;
+    --button-secondary-text: #F4F1E8;
 
     --button-outline-border: var(--color-gold);
     --button-outline-text: var(--color-gold);
@@ -186,13 +211,16 @@
 :root {
 
     --card-background: var(--color-surface);
-    --card-background-hover: #343039;
+    --card-background-hover: #30343A;
 
     --card-border: var(--color-border);
     --card-border-hover: var(--color-gold);
 
     --card-heading: var(--color-text);
     --card-description: var(--color-text-secondary);
+
+    --card-glow: rgba(232, 201, 130, 0.08);
+    --card-frost: rgba(184, 221, 232, 0.06);
 }
 
 
@@ -202,10 +230,10 @@
 
 :root {
 
-    --status-success: #83B894;
-    --status-warning: #E2C780;
-    --status-danger: #C44958;
-    --status-information: #A9DCEB;
+    --status-success: #83A98B;
+    --status-warning: #E8C982;
+    --status-danger: #D46A72;
+    --status-information: #B8DDE8;
 }
 
 
@@ -216,20 +244,27 @@
 :root {
 
     /* Holiday Decorations */
-    --decoration-gold: rgba(201, 166, 91, 0.70);
-    --decoration-crimson: rgba(158, 41, 59, 0.60);
-    --decoration-evergreen: rgba(40, 81, 61, 0.65);
+    --decoration-gold: rgba(217, 193, 139, 0.70);
+    --decoration-crimson: rgba(184, 74, 83, 0.60);
+    --decoration-evergreen: rgba(49, 93, 70, 0.65);
 
     /* Winter Decorations */
-    --decoration-ice: rgba(169, 220, 235, 0.50);
-    --decoration-snow: rgba(244, 241, 250, 0.30);
+    --decoration-ice: rgba(184, 221, 232, 0.50);
+    --decoration-snow: rgba(244, 241, 232, 0.30);
 
-    /* Lighting */
+    /* Magical Lighting */
     --decoration-candlelight: rgba(232, 201, 130, 0.35);
+    --decoration-frostlight: rgba(184, 221, 232, 0.18);
+    --decoration-magic: rgba(164, 147, 199, 0.20);
 
     /* Shadows */
-    --shadow-dark: rgba(0, 0, 0, 0.50);
-    --shadow-light: rgba(0, 0, 0, 0.20);
+    --shadow-dark: rgba(0, 0, 0, 0.55);
+    --shadow-light: rgba(0, 0, 0, 0.25);
+
+    /* Atmospheric Glows */
+    --glow-gold: 0 0 18px rgba(232, 201, 130, 0.14);
+    --glow-ice: 0 0 18px rgba(184, 221, 232, 0.12);
+    --glow-crimson: 0 0 18px rgba(184, 74, 83, 0.12);
 }
 
 
@@ -240,16 +275,16 @@
 :root {
 
     /* Orderly */
-    --alignment-orderly: #A9DCEB;
+    --alignment-orderly: #B8DDE8;
     --alignment-orderly-dark: #659CB5;
 
     /* Neutral */
-    --alignment-neutral: #C9A65B;
-    --alignment-neutral-dark: #8E713C;
+    --alignment-neutral: #D9C18B;
+    --alignment-neutral-dark: #927747;
 
     /* Chaotic */
-    --alignment-chaotic: #C44958;
-    --alignment-chaotic-dark: #681C2A;
+    --alignment-chaotic: #D46A72;
+    --alignment-chaotic-dark: #762D38;
 }
 
 
@@ -262,9 +297,9 @@
     --selection-background: var(--color-crimson);
     --selection-text: #FFFFFF;
 
-    --scrollbar-track: #171719;
-    --scrollbar-thumb: #514B50;
-    --scrollbar-thumb-hover: #C9A65B;
+    --scrollbar-track: #101B19;
+    --scrollbar-thumb: #46534F;
+    --scrollbar-thumb-hover: #D9C18B;
 }
 
 
