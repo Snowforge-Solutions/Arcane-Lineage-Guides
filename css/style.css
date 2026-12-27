@@ -811,6 +811,23 @@ section {
     }
 }
 
+/* ==========================================================
+   Background Sheet
+========================================================== */
+
+body {
+    background:
+        linear-gradient(
+            rgba(12, 20, 25, 0.68),
+            rgba(12, 20, 25, 0.82)
+        ),
+        url("../images/winter-background.png");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
 
 /* ==========================================================
    END OF MAIN STYLESHEET
