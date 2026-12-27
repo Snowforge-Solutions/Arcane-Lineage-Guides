@@ -1,1 +1,274 @@
 
+/* =========================================================
+   ARCANE LINEAGE COMPENDIUM
+   CHRISTMAS / WINTER COLOR SYSTEM
+   ========================================================= */
+
+
+/* =========================
+   1. PRIMARY COLOR PALETTE
+========================= */
+
+:root {
+
+    /* Stone and Darkness */
+    --color-background: #171719;
+    --color-background-secondary: #1D1C20;
+    --color-background-tertiary: #292B32;
+
+    /* Panels and Surfaces */
+    --color-surface: #29272D;
+    --color-surface-light: #36343A;
+    --color-surface-dark: #201F23;
+
+    /* Christmas Colors */
+    --color-primary: #9E293B;
+    --color-secondary: #28513D;
+    --color-accent: #C9A65B;
+
+    /* Winter Colors */
+    --color-ice: #A9DCEB;
+    --color-snow: #F4F1FA;
+    --color-frost: #D4E8ED;
+
+    /* Decorative Colors */
+    --color-gold: #C9A65B;
+    --color-candlelight: #E8C982;
+    --color-evergreen: #28513D;
+    --color-crimson: #9E293B;
+    --color-silver: #AEB8C2;
+    --color-violet: #9582B5;
+
+    /* Text */
+    --color-text: #F4F1FA;
+    --color-text-secondary: #D0CBD3;
+    --color-text-muted: #A29CAA;
+    --color-text-dark: #171719;
+
+    /* Borders */
+    --color-border: #514B50;
+    --color-border-light: #71645C;
+    --color-border-dark: #302D35;
+}
+
+
+/* =========================
+   2. BACKGROUND COLORS
+========================= */
+
+:root {
+
+    --background-main: var(--color-background);
+    --background-section: var(--color-background-secondary);
+
+    --background-panel: var(--color-surface);
+    --background-panel-light: var(--color-surface-light);
+    --background-panel-dark: var(--color-surface-dark);
+
+    --background-header: #141316;
+    --background-footer: #121114;
+
+    --background-overlay: rgba(12, 11, 15, 0.80);
+    --background-overlay-light: rgba(20, 19, 24, 0.60);
+
+    --background-christmas: rgba(40, 81, 61, 0.16);
+    --background-winter: rgba(169, 220, 235, 0.08);
+}
+
+
+/* =========================
+   3. TEXT COLORS
+========================= */
+
+:root {
+
+    --text-primary: var(--color-text);
+    --text-secondary: var(--color-text-secondary);
+    --text-muted: var(--color-text-muted);
+
+    --text-heading: #F4F1FA;
+    --text-body: #D0CBD3;
+    --text-subtle: #A29CAA;
+
+    --text-link: var(--color-ice);
+    --text-link-hover: var(--color-candlelight);
+
+    --text-highlight: var(--color-gold);
+    --text-christmas: var(--color-crimson);
+    --text-winter: var(--color-frost);
+}
+
+
+/* =========================
+   4. CHRISTMAS ACCENTS
+========================= */
+
+:root {
+
+    /* Crimson */
+    --accent-crimson: #9E293B;
+    --accent-crimson-light: #C44958;
+    --accent-crimson-dark: #681C2A;
+
+    /* Evergreen */
+    --accent-evergreen: #28513D;
+    --accent-evergreen-light: #3C7254;
+    --accent-evergreen-dark: #193528;
+
+    /* Antique Gold */
+    --accent-gold: #C9A65B;
+    --accent-gold-light: #E2C780;
+    --accent-gold-dark: #8E713C;
+
+    /* Candlelight */
+    --accent-candlelight: #E8C982;
+    --accent-candlelight-soft: #C8A96A;
+
+    /* Winter Ice */
+    --accent-ice: #A9DCEB;
+    --accent-ice-light: #D4EFF5;
+    --accent-ice-dark: #659CB5;
+
+    /* Snow */
+    --accent-snow: #F4F1FA;
+    --accent-frost: #D4E8ED;
+
+    /* Magical Violet */
+    --accent-violet: #9582B5;
+    --accent-violet-light: #B6A4D2;
+    --accent-violet-dark: #675780;
+}
+
+
+/* =========================
+   5. BORDERS
+========================= */
+
+:root {
+
+    --border-default: #514B50;
+    --border-light: #71645C;
+    --border-dark: #302D35;
+
+    --border-accent: var(--color-gold);
+    --border-highlight: var(--color-ice);
+
+    --border-subtle: rgba(201, 166, 91, 0.20);
+    --border-strong: rgba(201, 166, 91, 0.55);
+
+    --border-christmas: rgba(158, 41, 59, 0.50);
+    --border-evergreen: rgba(40, 81, 61, 0.65);
+}
+
+
+/* =========================
+   6. BUTTON COLORS
+========================= */
+
+:root {
+
+    --button-primary-background: var(--color-crimson);
+    --button-primary-hover: #BE3C4F;
+    --button-primary-text: #FFFFFF;
+
+    --button-secondary-background: var(--color-evergreen);
+    --button-secondary-hover: #3C7254;
+    --button-secondary-text: #F4F1FA;
+
+    --button-outline-border: var(--color-gold);
+    --button-outline-text: var(--color-gold);
+}
+
+
+/* =========================
+   7. CARD COLORS
+========================= */
+
+:root {
+
+    --card-background: var(--color-surface);
+    --card-background-hover: #343039;
+
+    --card-border: var(--color-border);
+    --card-border-hover: var(--color-gold);
+
+    --card-heading: var(--color-text);
+    --card-description: var(--color-text-secondary);
+}
+
+
+/* =========================
+   8. STATUS COLORS
+========================= */
+
+:root {
+
+    --status-success: #83B894;
+    --status-warning: #E2C780;
+    --status-danger: #C44958;
+    --status-information: #A9DCEB;
+}
+
+
+/* =========================
+   9. DECORATIVE COLORS
+========================= */
+
+:root {
+
+    /* Holiday Decorations */
+    --decoration-gold: rgba(201, 166, 91, 0.70);
+    --decoration-crimson: rgba(158, 41, 59, 0.60);
+    --decoration-evergreen: rgba(40, 81, 61, 0.65);
+
+    /* Winter Decorations */
+    --decoration-ice: rgba(169, 220, 235, 0.50);
+    --decoration-snow: rgba(244, 241, 250, 0.30);
+
+    /* Lighting */
+    --decoration-candlelight: rgba(232, 201, 130, 0.35);
+
+    /* Shadows */
+    --shadow-dark: rgba(0, 0, 0, 0.50);
+    --shadow-light: rgba(0, 0, 0, 0.20);
+}
+
+
+/* =========================
+   10. CLASS ALIGNMENT COLORS
+========================= */
+
+:root {
+
+    /* Orderly */
+    --alignment-orderly: #A9DCEB;
+    --alignment-orderly-dark: #659CB5;
+
+    /* Neutral */
+    --alignment-neutral: #C9A65B;
+    --alignment-neutral-dark: #8E713C;
+
+    /* Chaotic */
+    --alignment-chaotic: #C44958;
+    --alignment-chaotic-dark: #681C2A;
+}
+
+
+/* =========================
+   11. SELECTION & SCROLLBAR
+========================= */
+
+:root {
+
+    --selection-background: var(--color-crimson);
+    --selection-text: #FFFFFF;
+
+    --scrollbar-track: #171719;
+    --scrollbar-thumb: #514B50;
+    --scrollbar-thumb-hover: #C9A65B;
+}
+
+
+/* =========================
+   END OF COLOR SYSTEM
+========================= */
