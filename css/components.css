@@ -16,7 +16,8 @@
 a,
 button,
 .guide-card,
-.knowledge-panel {
+.knowledge-panel,
+.card-icon {
     transition:
         color 0.25s ease,
         background-color 0.25s ease,
@@ -79,10 +80,6 @@ button,
     transform: scaleX(-1);
 }
 
-.ornament::before {
-    transform: scaleX(-1);
-}
-
 .ornament span {
     color: var(--accent-candlelight);
     font-size: 1.15rem;
@@ -94,7 +91,10 @@ button,
    4. BUTTONS
 ========================================================== */
 
-.btn {
+/* Shared button foundation. */
+
+.btn,
+.primary-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -109,6 +109,7 @@ button,
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.12em;
+    line-height: 1.5;
     text-align: center;
     text-decoration: none;
     text-transform: uppercase;
@@ -116,9 +117,19 @@ button,
     cursor: pointer;
 }
 
+/* Main welcome button. */
+
+.primary-button,
 .btn-primary {
     color: var(--button-primary-text);
-    background: var(--button-primary-background);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.08),
+            transparent 65%
+        ),
+        var(--button-primary-background);
+
     border-color: var(--accent-crimson-dark);
 
     box-shadow:
@@ -126,7 +137,9 @@ button,
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
+.primary-button:hover,
 .btn-primary:hover {
+    color: var(--button-primary-text);
     background: var(--button-primary-hover);
     border-color: var(--accent-gold);
 
@@ -136,6 +149,8 @@ button,
 
     transform: translateY(-2px);
 }
+
+/* Secondary button. */
 
 .btn-secondary {
     color: var(--button-secondary-text);
@@ -150,6 +165,8 @@ button,
     transform: translateY(-2px);
 }
 
+/* Outline button. */
+
 .btn-outline {
     color: var(--accent-gold);
     background: transparent;
@@ -157,21 +174,36 @@ button,
 }
 
 .btn-outline:hover {
-    color: var(--color-text-dark);
+    color: var(--color-dark);
     background: var(--accent-gold);
     box-shadow: var(--glow-gold);
+    transform: translateY(-2px);
 }
 
 
 /* ==========================================================
-   5. GUIDE CARDS
+   5. ARCHIVE CARD GRID
+========================================================== */
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+
+/* ==========================================================
+   6. ARCHIVE CARDS
 ========================================================== */
 
 .guide-card {
     position: relative;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
 
+    min-width: 0;
     padding: 32px 28px;
 
     background:
@@ -233,6 +265,8 @@ button,
     opacity: 0.25;
 }
 
+/* Card hover effect. */
+
 .guide-card:hover {
     background:
         linear-gradient(
@@ -252,12 +286,19 @@ button,
     transform: translateY(-5px);
 }
 
+/* Card headings. */
+
 .guide-card h3 {
     position: relative;
+    margin: 0 0 12px;
+
     color: var(--text-heading);
     font-size: 1.25rem;
     font-weight: 600;
+    line-height: 1.4;
 }
+
+/* Card descriptions. */
 
 .guide-card p {
     position: relative;
@@ -266,7 +307,21 @@ button,
     line-height: 1.75;
 }
 
-.guide-card a {
+/* Card category labels. */
+
+.guide-card .card-category {
+    margin-bottom: 10px;
+
+    color: var(--accent-ice);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+}
+
+/* Standard card links. */
+
+.guide-card .card-link {
     position: relative;
     display: inline-block;
     width: fit-content;
@@ -282,14 +337,141 @@ button,
     text-transform: uppercase;
 }
 
-.guide-card a:hover {
+.guide-card .card-link:hover {
     color: var(--accent-ice);
     text-shadow: var(--glow-ice);
 }
 
 
 /* ==========================================================
-   6. PANELS AND ARCHIVE RECORDS
+   7. ARCHIVE CARD ICONS
+========================================================== */
+
+.card-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    margin-bottom: 22px;
+
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+
+    font-size: 1.45rem;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+/* Gold icon. */
+
+.card-icon.gold {
+    color: var(--accent-gold);
+    border-color: rgba(217, 193, 139, 0.35);
+    background: rgba(217, 193, 139, 0.08);
+}
+
+/* Orange / candlelight icon. */
+
+.card-icon.orange {
+    color: var(--accent-candlelight);
+    border-color: rgba(232, 201, 130, 0.35);
+    background: rgba(232, 201, 130, 0.08);
+}
+
+/* Red / crimson icon. */
+
+.card-icon.red {
+    color: var(--accent-crimson-light);
+    border-color: rgba(184, 74, 83, 0.35);
+    background: rgba(184, 74, 83, 0.08);
+}
+
+/* Blue / frost icon. */
+
+.card-icon.blue {
+    color: var(--accent-ice);
+    border-color: rgba(184, 221, 232, 0.35);
+    background: rgba(184, 221, 232, 0.08);
+}
+
+.guide-card:hover .card-icon {
+    box-shadow: var(--glow-gold);
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================================
+   8. ENEMIES — DUAL DESTINATION LINKS
+========================================================== */
+
+.enemy-destinations {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+
+    width: 100%;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+/* Separate links from ordinary card links. */
+
+.enemy-destinations .card-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 46px;
+
+    margin: 0;
+    padding: 10px 12px;
+
+    color: var(--accent-gold);
+    background: rgba(217, 193, 139, 0.055);
+
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+
+    font-size: 0.66rem;
+    letter-spacing: 0.07em;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.enemy-destinations .card-link:hover {
+    color: var(--accent-ice);
+    background: rgba(184, 221, 232, 0.08);
+
+    border-color: var(--accent-ice);
+
+    box-shadow: var(--glow-ice);
+    text-shadow: none;
+
+    transform: translateY(-2px);
+}
+
+/* Distinguish the boss destination slightly. */
+
+.enemy-destinations .card-link:last-child {
+    border-color: rgba(184, 74, 83, 0.35);
+}
+
+.enemy-destinations .card-link:last-child:hover {
+    color: var(--accent-crimson-light);
+    background: rgba(184, 74, 83, 0.09);
+    border-color: var(--accent-crimson);
+    box-shadow: 0 0 12px rgba(184, 74, 83, 0.12);
+}
+
+
+/* ==========================================================
+   9. PANELS AND ARCHIVE RECORDS
 ========================================================== */
 
 .knowledge-panel {
@@ -352,7 +534,7 @@ button,
 
 
 /* ==========================================================
-   7. QUOTE SECTION
+   10. QUOTE SECTION
 ========================================================== */
 
 .quote-section {
@@ -405,7 +587,7 @@ button,
 
 
 /* ==========================================================
-   8. SECTION DIVIDERS
+   11. SECTION DIVIDERS
 ========================================================== */
 
 .section-divider {
@@ -417,7 +599,7 @@ button,
         90deg,
         transparent,
         var(--accent-gold),
-        var(--accent-evergreen-light),
+        var(--accent-evergreen),
         var(--accent-ice),
         transparent
     );
@@ -427,10 +609,8 @@ button,
 
 
 /* ==========================================================
-   9. CHRISTMAS / WINTER DECORATIVE DETAILS
+   12. CHRISTMAS / WINTER DECORATIVE DETAILS
 ========================================================== */
-
-/* Frosted text highlight. */
 
 .frosted {
     text-shadow:
@@ -438,25 +618,17 @@ button,
         0 0 18px rgba(184, 221, 232, 0.10);
 }
 
-/* Evergreen accent line. */
-
 .evergreen-accent {
     border-left: 3px solid var(--accent-evergreen);
 }
-
-/* Crimson accent line. */
 
 .crimson-accent {
     border-left: 3px solid var(--accent-crimson);
 }
 
-/* Aged-gold accent line. */
-
 .gold-accent {
     border-left: 3px solid var(--accent-gold);
 }
-
-/* Small decorative snowflake. */
 
 .snowflake {
     color: var(--accent-ice);
@@ -464,19 +636,13 @@ button,
     text-shadow: var(--glow-ice);
 }
 
-/* Evergreen decorative text. */
-
 .evergreen-text {
-    color: var(--accent-evergreen-light);
+    color: var(--accent-evergreen);
 }
-
-/* Crimson decorative text. */
 
 .crimson-text {
-    color: var(--accent-crimson-light);
+    color: var(--accent-crimson);
 }
-
-/* Gold decorative text. */
 
 .gold-text {
     color: var(--accent-gold);
@@ -484,7 +650,7 @@ button,
 
 
 /* ==========================================================
-   10. LINKS
+   13. LINKS
 ========================================================== */
 
 .text-link {
@@ -500,7 +666,7 @@ button,
 
 
 /* ==========================================================
-   11. STATUS LABELS
+   14. STATUS LABELS
 ========================================================== */
 
 .status-label {
@@ -537,7 +703,7 @@ button,
 
 
 /* ==========================================================
-   12. SELECTION AND FOCUS
+   15. SELECTION AND ACCESSIBILITY
 ========================================================== */
 
 ::selection {
@@ -549,6 +715,55 @@ a:focus-visible,
 button:focus-visible {
     outline: 2px solid var(--accent-ice);
     outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   16. RESPONSIVE COMPONENTS
+========================================================== */
+
+@media (max-width: 768px) {
+
+    .guide-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .guide-card {
+        padding: 27px 23px;
+    }
+
+    .enemy-destinations {
+        gap: 8px;
+    }
+
+    .enemy-destinations .card-link {
+        padding: 10px 8px;
+        font-size: 0.63rem;
+    }
+
+    .knowledge-panel {
+        padding: 24px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .enemy-destinations {
+        grid-template-columns: 1fr;
+    }
+
+    .enemy-destinations .card-link {
+        min-height: 42px;
+    }
+
+    .primary-button,
+    .btn {
+        max-width: 100%;
+        padding: 12px 20px;
+    }
+
 }
 
 
