@@ -29,11 +29,19 @@ body {
     min-width: 320px;
 
     background:
-        var(--gradient-christmas);
+        linear-gradient(
+            rgba(12, 20, 25, 0.68),
+            rgba(12, 20, 25, 0.82)
+        ),
+        url("../images/winter-background.png");
 
     background-color: var(--color-background);
-    color: var(--text-primary);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
 
+    color: var(--text-primary);
     font-family: Georgia, "Times New Roman", serif;
     font-size: 16px;
     line-height: 1.7;
@@ -375,7 +383,7 @@ section {
             rgba(49, 93, 70, 0.12),
             transparent 65%
         ),
-        var(--color-background);
+        rgba(16, 27, 25, 0.78);
 
     text-align: center;
 }
@@ -465,7 +473,7 @@ section {
             rgba(49, 93, 70, 0.10),
             transparent 55%
         ),
-        var(--color-background);
+        rgba(16, 27, 25, 0.78);
 }
 
 .knowledge-inner {
@@ -521,7 +529,7 @@ section {
         linear-gradient(
             180deg,
             var(--color-background-secondary),
-            var(--color-background)
+            rgba(16, 27, 25, 0.78);
         );
 
     border-top: 1px solid var(--border-subtle);
