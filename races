@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Races | Arcane Lineage Archive</title>
+
+    <link rel="stylesheet" href="../css/colors.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        /* ==================================================
+           RACES PAGE
+        ================================================== */
+
+        .races-intro {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .race-section {
+            padding: 65px 0;
+        }
+
+        .race-section-heading {
+            max-width: 800px;
+            margin: 0 auto 35px;
+            text-align: center;
+        }
+
+        .race-section-heading h2 {
+            margin-bottom: 12px;
+            font-size: clamp(1.7rem, 4vw, 2.3rem);
+        }
+
+        .race-section-heading p {
+            color: var(--text-muted);
+        }
+
+        .race-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .race-card {
+            position: relative;
+            min-height: 125px;
+            padding: 24px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+
+            background: var(--card-background);
+            border: 1px solid var(--card-border);
+            border-top: 2px solid var(--accent-evergreen);
+            border-radius: var(--radius-md);
+
+            box-shadow: var(--shadow-card);
+
+            transition:
+                transform 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .race-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-gold);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .race-card h3 {
+            color: var(--text-heading);
+            font-size: 1.2rem;
+        }
+
+        .race-rate {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .race-rate span:first-child {
+            color: var(--text-muted);
+            font-family: Arial, sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .race-percentage {
+            color: var(--accent-gold);
+            font-family: Arial, sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .race-card.quest {
+            border-top-color: var(--accent-ice);
+        }
+
+        .race-card.quest .race-category {
+            color: var(--accent-ice);
+        }
+
+        .race-card.restricted {
+            border-top-color: var(--accent-crimson);
+        }
+
+        .race-card.restricted .race-category {
+            color: var(--accent-crimson-light);
+        }
+
+        .race-category {
+            color: var(--accent-evergreen-light);
+            font-family: Arial, sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .race-notice {
+            max-width: 850px;
+            margin: 35px auto 0;
+            padding: 22px 25px;
+
+            background: rgba(16, 27, 25, 0.65);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-gold);
+            border-radius: var(--radius-sm);
+        }
+
+        .race-notice p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .race-notice strong {
+            color: var(--accent-gold);
+        }
+
+        .race-section-divider {
+            width: min(500px, 80%);
+            height: 1px;
+            margin: 15px auto;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--accent-evergreen),
+                var(--accent-gold),
+                var(--accent-ice),
+                transparent
+            );
+            opacity: 0.6;
+        }
+
+        @media (max-width: 900px) {
+            .race-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .race-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .race-card {
+                min-height: 110px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+        <div class="header-inner">
+
+            <a href="../index.html" class="site-logo">
+                <h1>Arcane <span>Lineage</span></h1>
+            </a>
+
+            <nav class="main-nav">
+                <a href="../index.html">Home</a>
+                <a href="index.html">Races</a>
+                <a href="../classes/index.html">Classes</a>
+                <a href="../weapons/index.html">Weapons</a>
+                <a href="../marks/index.html">Marks</a>
+                <a href="../enemies/index.html">Enemies</a>
+                <a href="../quests/index.html">Quests</a>
+                <a href="../world/index.html">World</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- PAGE INTRODUCTION -->
+
+    <main>
+
+        <section class="intro">
+            <div class="races-intro">
+
+                <span class="eyebrow">The Lineage Archive</span>
+
+                <h2>Races of Arcane Lineage</h2>
+
+                <div class="ornament"></div>
+
+                <p>
+                    Every lineage carries its own origins, identity,
+                    and place within the world of Arcane Lineage.
+                    This archive documents the races currently known,
+                    including their recorded roll rates and
+                    quest-related acquisition categories.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- PERCENTAGE-BASED RACES -->
+
+        <section class="race-section">
+            <div class="container">
+
+                <div class="race-section-heading">
+                    <span class="eyebrow">Random Acquisition</span>
+                    <h2>Percentage-Based Races</h2>
+                    <p>
+                        These races have a recorded percentage-based
+                        roll rate.
+                    </p>
+                </div>
+
+                <div class="race-grid">
+
+                    <article class="race-card">
+                        <h3>Estella</h3>
+                        <div class="race-rate">
+                            <span>Roll Rate</span>
+                            <span class="race-percentage">18%</span>
+                        </div>
+                    </article>
+
+                    <article class="race-card">
+                        <h3>Stultus</h3>
+                        <div class="race-rate">
+                            <span>Roll Rate</span>
+                            <span class="race-percentage">17%</span>
+                        </div>
+                    </article>
+
+                    <article class="race-card">
+                        <h3>Nisse</h3>
+                        <div class="race-rate">
+                            <span>Roll Rate</span>
+                            <span class="race-percentage">16%</span>
+                        </div>
+                    </article>
+
+                    <article class="race-card">
+                        <h3>Vastayan</h3>
+                        <div class="race-rate">
+                            <span>Roll Rate</span>
+                            <span class="race-percentage">9%</span>
+                        </div>
+                    </article>
+
+                    <article class="race-card">
+                        <h3>Veneri</h3>
+                        <div class="race-rate">
+                            <span>Roll Rate</span>
+                            <span class="race-percentage">6%</span>
+                        </div>
+                    </article>
+
+                    <article class="race-card">
+                        <h3>Drauga</h3>
+                        <div class="race-rate">
+                            <span>Roll Rate</span>
+                            <span class="race-percentage">6%</span>
+                        </div>
+                    </article>
+
+                    <article class="race-card">
+                        <h3>Ophimar</h3>
+                        <div class="race-rate">
+                            <span>Roll Rate</span>
+                            <span class="race-percentage">6%</span>
+                        </div>
+                    </article>
+
+                    <article class="race-card">
+                        <h3>Calvariae</h3>
+                        <div class="race-rate">
+                            <span>Roll Rate</span>
+                            <span class="race-percentage">3%</span>
+                        </div>
+                    </article>
+
+                    <article class="race-card">
+                        <h3>Corvolus</h3>
+                        <div class="race-rate">
+                            <span>Roll Rate</span>
+                            <span class="race-percentage">3%</span>
+                        </div>
+                    </article>
+
+                    <article class="race-card">
+                        <h3>Daminos</h3>
+                        <div class="race-rate">
+                            <span>Roll Rate</span>
+                            <span class="race-percentage">3%</span>
+                        </div>
+                    </article>
+
+                    <article class="race-card">
+                        <h3>Arborivia</h3>
+                        <div class="race-rate">
+                            <span>Roll Rate</span>
+                            <span class="race-percentage">3%</span>
+                        </div>
+                    </article>
+
+                    <article class="race-card">
+                        <h3>Cresdan</h3>
+                        <div class="race-rate">
+                            <span>Roll Rate</span>
+                            <span class="race-percentage">3%</span>
+                        </div>
+                    </article>
+
+                    <article class="race-card">
+                        <h3>Flurie</h3>
+                        <div class="race-rate">
+                            <span>Roll Rate</span>
+                            <span class="race-percentage">3%</span>
+                        </div>
+                    </article>
+
+                    <article class="race-card">
+                        <h3>Dullahan</h3>
+                        <div class="race-rate">
+                            <span>Roll Rate</span>
+                            <span class="race-percentage">1%</span>
+                        </div>
+                    </article>
+
+                    <article class="race-card">
+                        <h3>Vydeer</h3>
+                        <div class="race-rate">
+                            <span>Roll Rate</span>
+                            <span class="race-percentage">1%</span>
+                        </div>
+                    </article>
+
+                    <article class="race-card">
+                        <h3>Boreas</h3>
+                        <div class="race-rate">
+                            <span>Roll Rate</span>
+                            <span class="race-percentage">1%</span>
+                        </div>
+                    </article>
+
+                    <article class="race-card">
+                        <h3>Fulgora</h3>
+                        <div class="race-rate">
+                            <span>Roll Rate</span>
+                            <span class="race-percentage">1%</span>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <div class="race-section-divider"></div>
+
+
+        <!-- QUEST-RELATED RACES -->
+
+        <section class="race-section">
+            <div class="container">
+
+                <div class="race-section-heading">
+                    <span class="eyebrow">Special Acquisition</span>
+                    <h2>Quest-Related Races</h2>
+                    <p>
+                        These races do not have a listed percentage-based
+                        roll rate and are classified as quest-related.
+                    </p>
+                </div>
+
+                <div class="race-grid">
+
+                    <article class="race-card quest">
+                        <span class="race-category">Quest Related</span>
+                        <h3>Lentum</h3>
+                    </article>
+
+                    <article class="race-card quest">
+                        <span class="race-category">Quest Related</span>
+                        <h3>Amorus</h3>
+                    </article>
+
+                    <article class="race-card quest">
+                        <span class="race-category">Quest Related</span>
+                        <h3>Sheea</h3>
+                    </article>
+
+                    <article class="race-card quest">
+                        <span class="race-category">Quest Related</span>
+                        <h3>Inferion</h3>
+                    </article>
+
+                    <article class="race-card quest">
+                        <span class="race-category">Quest Related</span>
+                        <h3>Gynx</h3>
+                    </article>
+
+                    <article class="race-card quest">
+                        <span class="race-category">Quest Related</span>
+                        <h3>Pumplump</h3>
+                    </article>
+
+                    <article class="race-card quest">
+                        <span class="race-category">Quest Related</span>
+                        <h3>Cyendal</h3>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <div class="race-section-divider"></div>
+
+
+        <!-- RESTRICTED RACES -->
+
+        <section class="race-section">
+            <div class="container">
+
+                <div class="race-section-heading">
+                    <span class="eyebrow">Restricted Classification</span>
+                    <h2>Restricted Races</h2>
+                    <p>
+                        Races that are not available through ordinary
+                        player acquisition.
+                    </p>
+                </div>
+
+                <div class="race-grid">
+
+                    <article class="race-card restricted">
+                        <span class="race-category">Mod / Dev Only</span>
+                        <h3>Corrupt</h3>
+                    </article>
+
+                </div>
+
+                <div class="race-notice">
+                    <p>
+                        <strong>Archive Note:</strong>
+                        Corrupt is a Mod/Dev-only race. It is not
+                        classified as a quest-related race or a
+                        percentage-based roll.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+        <div class="footer-content">
+
+            <p>
+                Arcane Lineage Archive — An independent
+                fan-made compendium.
+            </p>
+
+            <p>
+                <a href="../index.html">Return to Archive Home</a>
+            </p>
+
+        </div>
+    </footer>
+
+</body>
+</html>
