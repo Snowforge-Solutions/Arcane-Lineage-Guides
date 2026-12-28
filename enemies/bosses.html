@@ -7,52 +7,47 @@
     <link rel="stylesheet" href="../css/colors.css">
     <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .placeholder-wrap {
-            width: min(760px, calc(100% - 48px));
-            margin: 0 auto;
-            padding: 110px 0 130px;
-            text-align: center;
-        }
-        .placeholder-wrap .ornament { margin: 24px auto; }
-        .placeholder-wrap p {
-            color: var(--text-muted);
-            font-size: 1rem;
-            line-height: 1.9;
-            max-width: 560px;
-            margin: 0 auto;
-        }
-        .status-note {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 8px 18px;
-            border: 1px solid var(--border-default);
-            border-radius: var(--radius-sm, 4px);
-            color: var(--accent-gold);
-            font-family: Arial, sans-serif;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-        }
-    </style>
+    <link rel="stylesheet" href="enemies.css">
 </head>
 <body>
 <header class="site-header">
     <div class="header-inner">
         <a href="../index.html" class="site-logo"><h1>Arcane <span>Lineage</span></h1></a>
-        <nav class="main-nav"><a href="../index.html">Home</a><a href="../races/index.html">Races</a><a href="../classes/index.html">Classes</a><a href="../weapons/index.html">Weapons</a><a href="../marks/index.html">Marks</a><a href="index.html">Enemies</a><a href="../quests/index.html">Quests</a><a href="../world/index.html">World</a></nav>
+        <nav class="main-nav"><a href="../index.html">Home</a><a href="../races/index.html">Races</a><a href="../classes/index.html">Classes</a><a href="../weapons/index.html">Weapons</a><a href="../marks/index.html">Marks</a><a href="regular.html">Enemies</a><a href="../quests/index.html">Quests</a><a href="../world/index.html">World</a></nav>
     </div>
 </header>
-<main>
-    <section class="placeholder-wrap">
-        <span class="eyebrow">The Lineage Archive</span>
-        <h2>Bosses & Encounters</h2>
-        <div class="ornament"></div>
-        <p>Boss entries will be documented here.</p>
-        <span class="status-note">In Progress</span>
-        <p style="margin-top:28px"><a href="index.html" class="card-link">&larr; Back to Enemies</a></p>
-    </section>
+<main class="page-wrap">
+<h1>Bosses &amp; Encounters</h1>
+<p>The powerful bosses that await throughout Arcane Lineage, grouped by their origin.</p>
+<div class="enemy-group">
+    <h2>Bosses</h2>
+    <p class="group-note">Major bosses found throughout the world.</p>
+    <div class="enemy-grid">
+        <a class="enemy-card " href="king-slime.html"><h3>King Slime</h3></a>
+        <a class="enemy-card " href="seraphon.html"><h3>Seraphon</h3></a>
+        <a class="enemy-card " href="yarthul.html"><h3>Yar'thul</h3></a>
+        <a class="enemy-card " href="carnis.html"><h3>Carnis</h3></a>
+        <a class="enemy-card " href="thorian.html"><h3>Thorian</h3></a>
+        <a class="enemy-card " href="arkhaia.html"><h3>Arkhaia</h3></a>
+        <a class="enemy-card " href="pterathanain.html"><h3>Pterathanain</h3></a>
+        <a class="enemy-card " href="handaconda.html"><h3>Handaconda</h3></a>
+        <a class="enemy-card " href="metroms-vessel.html"><h3>Metrom's Vessel</h3></a>
+        <a class="enemy-card " href="phoenix.html"><h3>Phoenix</h3></a>
+        <a class="enemy-card " href="judge-no-47.html"><h3>Judge No.47</h3></a>
+    </div>
+</div>
+<div class="enemy-group">
+    <h2>Shades</h2>
+    <p class="group-note">The Shade encounters.</p>
+    <div class="enemy-grid">
+        <a class="enemy-card event" href="shade-of-loras.html"><h3>Shade of Loras</h3></a>
+        <a class="enemy-card event" href="shade-of-ozurie.html"><h3>Shade of Ozurie</h3></a>
+        <a class="enemy-card event" href="shade-of-rex.html"><h3>Shade of Rex</h3></a>
+        <a class="enemy-card event" href="shade-of-kartha.html"><h3>Shade of Kartha</h3></a>
+        <a class="enemy-card event" href="shade-of-sylvanis.html"><h3>Shade of Sylvanis</h3></a>
+    </div>
+</div>
+<p style="margin-top:50px"><a class="card-link" href="regular.html">&larr; Regular Enemies</a></p>
 </main>
 <footer class="site-footer"><p>An independent fan-made compendium.</p></footer>
 </body>
