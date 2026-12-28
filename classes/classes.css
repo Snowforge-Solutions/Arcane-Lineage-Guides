@@ -8,24 +8,53 @@
 
 .base-row .class-grid{
     grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    display:grid;gap:14px;
 }
 
-.alignment-columns{
+.super-table{margin-top:55px;text-align:left}
+.super-table h2{text-align:center;font-size:1.4rem;margin-bottom:6px}
+.super-table .group-note{text-align:center;margin-bottom:28px}
+
+.alignment-headers{
     display:grid;
-    grid-template-columns:1fr 1fr 1fr;
-    gap:24px;
-    margin-top:55px;
-    text-align:left;
+    grid-template-columns:120px repeat(3,1fr);
+    gap:14px;
+    margin-bottom:14px;
 }
-.alignment-col h2{text-align:center;font-size:1.25rem;margin-bottom:4px}
-.alignment-col .group-note{text-align:center}
-.alignment-col .class-grid{grid-template-columns:1fr}
+.alignment-headers span{
+    text-align:center;
+    font-family:Arial,sans-serif;
+    font-size:0.75rem;
+    font-weight:700;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    padding-bottom:8px;
+    border-bottom:2px solid var(--border-default);
+}
+.alignment-headers .h-orderly{color:var(--alignment-orderly);border-bottom-color:var(--alignment-orderly)}
+.alignment-headers .h-neutral{color:var(--alignment-neutral);border-bottom-color:var(--alignment-neutral)}
+.alignment-headers .h-chaotic{color:var(--alignment-chaotic);border-bottom-color:var(--alignment-chaotic)}
 
-.col-orderly{border-top:3px solid var(--alignment-orderly);padding-top:18px}
-.col-neutral{border-top:3px solid var(--alignment-neutral);padding-top:18px}
-.col-chaotic{border-top:3px solid var(--alignment-chaotic);padding-top:18px}
+.weapon-row{
+    display:grid;
+    grid-template-columns:120px repeat(3,1fr);
+    gap:14px;
+    align-items:stretch;
+    margin-bottom:14px;
+}
+.weapon-label{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--text-muted);
+    font-family:Arial,sans-serif;
+    font-size:0.78rem;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    text-align:center;
+}
 
-.class-grid{display:grid;gap:14px}
 .class-btn{
     display:block;padding:16px 14px;
     background:var(--card-background);
@@ -38,12 +67,33 @@
 .class-btn h3{font-size:1rem;margin-bottom:4px}
 .class-btn span{color:var(--text-muted);font-family:Arial,sans-serif;font-size:0.72rem;letter-spacing:0.05em;text-transform:uppercase}
 
+.class-btn.orderly{border-top:2px solid var(--alignment-orderly)}
+.class-btn.neutral{border-top:2px solid var(--alignment-neutral)}
+.class-btn.chaotic{border-top:2px solid var(--alignment-chaotic)}
+
+.empty-slot{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:16px 14px;
+    border:1px dashed var(--border-default);
+    border-radius:8px;
+    color:var(--text-muted);
+    font-size:0.78rem;
+    opacity:0.5;
+}
+
 .undefined-row{margin-top:55px}
 
 .detail{display:block;text-align:left;margin-top:20px;padding:24px;background:var(--card-background);border:1px solid var(--card-border);border-radius:8px}
 .detail h2{font-size:1.3rem;margin-bottom:8px}
 .detail ul{padding-left:20px}
 
-@media (max-width:900px){
-    .alignment-columns{grid-template-columns:1fr}
+@media (max-width:760px){
+    .alignment-headers{grid-template-columns:1fr}
+    .alignment-headers .h-orderly,
+    .alignment-headers .h-neutral,
+    .alignment-headers .h-chaotic{display:none}
+    .weapon-row{grid-template-columns:1fr;gap:10px}
+    .weapon-label{justify-content:flex-start;padding-left:4px}
 }
